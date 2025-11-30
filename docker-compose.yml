@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./customer_orders.db
+      - OPENAI_API_KEY=mock-api-key
+    volumes:
+      - .:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  tests:
+    build: .
+    command: pytest
+    environment:
+      - DATABASE_URL=sqlite:///./test.db
+      - OPENAI_API_KEY=mock-api-key
+    volumes:
+      - .:/app
