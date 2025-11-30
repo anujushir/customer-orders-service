@@ -5,6 +5,7 @@ from sqlalchemy.orm import sessionmaker
 from app.main import app
 from app.models.database import Base, get_db
 
+# Create test database
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
 
 engine = create_engine(
@@ -12,6 +13,7 @@ engine = create_engine(
 )
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
+# Create tables
 Base.metadata.create_all(bind=engine)
 
 def override_get_db():
@@ -64,3 +66,8 @@ def test_get_customer():
 def test_get_nonexistent_customer():
     response = client.get("/customers/9999")
     assert response.status_code == 404
+
+def test_get_customers():
+    response = client.get("/customers/")
+    assert response.status_code == 200
+    assert isinstance(response.json(), list)
